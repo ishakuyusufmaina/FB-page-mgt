@@ -1,0 +1,15 @@
+name = "fb-page-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[triggers]
+crons = ["0 9 * * *"]   # daily, 09:00 UTC
+
+[vars]
+MODEL = "@cf/google/gemma-4-26b-a4b-it"
+GRAPH_VERSION = "v27.0"
+PAGE_BRIEF = "A friendly local business. Share useful tips. No prices, offers or made-up facts."
