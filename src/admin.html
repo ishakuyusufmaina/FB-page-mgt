@@ -59,6 +59,20 @@ function card(p) {
     b.onclick = () => run(() => api(`posts/${p.id}/${action}`, { message: t.value }), done);
     a.append(b);
   }
+  if (p.type === "post") {
+    if (p.image) {
+      const img = el("img");
+      img.src = "data:image/jpeg;base64," + p.image;
+      img.alt = "Image for this post";
+      img.style.maxWidth = "100%";
+      a.append(img);
+    }
+    for (const [action, label] of [["image", "Make an image"], ["noimage", "Remove image"]]) {
+      const b = el("button", label);
+      b.onclick = () => run(() => api(`posts/${p.id}/${action}`, { message: t.value }), "Updated");
+      a.append(b);
+    }
+  }
   return a;
 }
 $("load").onclick = () => run(async () => {}, "");
